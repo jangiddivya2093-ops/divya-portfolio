@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Personal portfolio of a data science and analytics enthusiast." />
+  <title>Divya | Data & AI Portfolio</title>
+  <style>
+    :root {
+      --bg: #080b14;
+      --panel: rgba(18, 24, 40, .78);
+      --panel-solid: #11182a;
+      --text: #eef2ff;
+      --muted: #9aa6c1;
+      --line: rgba(160, 174, 210, .16);
+      --cyan: #61e7f5;
+      --violet: #a78bfa;
+      --pink: #f472b6;
+      --glow: 0 0 35px rgba(97, 231, 245, .14);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 12% 8%, rgba(91, 72, 190, .20), transparent 28rem),
+        radial-gradient(circle at 90% 28%, rgba(20, 184, 196, .12), transparent 27rem),
+        var(--bg);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .noise {
+      position: fixed; inset: 0; pointer-events: none; z-index: -1; opacity: .12;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.25'/%3E%3C/svg%3E");
+    }
+    .container { width: min(1120px, calc(100% - 40px)); margin: auto; }
+    .nav-wrap { position: sticky; top: 0; z-index: 20; backdrop-filter: blur(18px); background: rgba(8,11,20,.72); border-bottom: 1px solid var(--line); }
+    nav { height: 74px; display: flex; align-items: center; justify-content: space-between; }
+    .logo { font-weight: 850; letter-spacing: -.06em; font-size: 1.25rem; }
+    .logo span { color: var(--cyan); }
+    .nav-links { display: flex; align-items: center; gap: 25px; color: var(--muted); font-size: .9rem; }
+    .nav-links a:hover { color: var(--cyan); }
+    .menu-btn { display: none; border: 1px solid var(--line); background: var(--panel); color: var(--text); border-radius: 10px; padding: 8px 12px; }
+    .hero { min-height: 660px; display: grid; grid-template-columns: 1.2fr .8fr; align-items: center; gap: 50px; padding: 90px 0 100px; }
+    .eyebrow { color: var(--cyan); font-size: .78rem; text-transform: uppercase; letter-spacing: .2em; font-weight: 750; }
+    h1 { font-size: clamp(3.1rem, 7vw, 5.7rem); line-height: .99; letter-spacing: -.075em; margin: 20px 0; }
+    .gradient-text { background: linear-gradient(100deg, var(--cyan), #b7a4ff 55%, var(--pink)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero p { max-width: 600px; color: var(--muted); font-size: 1.08rem; }
+    .typed-line { min-height: 32px; margin-top: 18px; color: #d9e4ff; font-weight: 650; }
+    .cursor { display: inline-block; width: 2px; height: 1.05em; background: var(--cyan); margin-left: 4px; vertical-align: -2px; animation: blink .8s steps(2) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+    .actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 30px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 12px 19px; border-radius: 12px; font-weight: 750; border: 1px solid var(--line); transition: transform .25s, box-shadow .25s, border-color .25s; }
+    .btn:hover { transform: translateY(-4px); border-color: rgba(97,231,245,.55); box-shadow: var(--glow); }
+    .btn-primary { color: #071018; background: linear-gradient(110deg, var(--cyan), #b8a1ff); border: 0; }
+    .hero-visual { position: relative; min-height: 390px; display: grid; place-items: center; }
+    .orb { width: min(330px, 75vw); aspect-ratio: 1; border-radius: 50%; position: relative; background: radial-gradient(circle at 35% 30%, #b9f8ff, #7666d9 34%, #192342 68%, #0b1020 72%); box-shadow: 0 0 90px rgba(113,104,245,.25), inset -20px -25px 55px rgba(0,0,0,.5); animation: float 6s ease-in-out infinite; }
+    .orb:before, .orb:after { content: ""; position: absolute; inset: -25px; border: 1px solid rgba(97,231,245,.35); border-radius: 50%; transform: rotateX(68deg) rotateZ(-22deg); }
+    .orb:after { inset: -50px; border-color: rgba(167,139,250,.25); transform: rotateX(70deg) rotateZ(42deg); }
+    .orbit-dot { position: absolute; width: 14px; height: 14px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 22px var(--cyan); top: 18%; right: 15%; }
+    .float-card { position: absolute; padding: 12px 16px; background: rgba(17,24,42,.86); border: 1px solid var(--line); border-radius: 13px; backdrop-filter: blur(14px); color: #dce7ff; box-shadow: var(--glow); font-size: .85rem; animation: float 5s ease-in-out infinite; }
+    .float-card.one { left: 0; top: 16%; }
+    .float-card.two { right: -2%; bottom: 16%; animation-delay: -2s; }
+    @keyframes float { 50% { transform: translateY(-14px); } }
+    section { padding: 82px 0; }
+    .section-head { margin-bottom: 32px; }
+    .section-head h2 { font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -.055em; margin-top: 8px; }
+    .section-head p { color: var(--muted); max-width: 650px; margin-top: 8px; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card { background: linear-gradient(145deg, rgba(22,30,51,.88), rgba(13,18,32,.82)); border: 1px solid var(--line); border-radius: 19px; padding: 23px; box-shadow: 0 12px 40px rgba(0,0,0,.12); transition: transform .28s, border-color .28s, box-shadow .28s; }
+    .card:hover { transform: translateY(-7px); border-color: rgba(97,231,245,.42); box-shadow: 0 18px 45px rgba(0,0,0,.25), var(--glow); }
+    .card-icon { width: 43px; height: 43px; display: grid; place-items: center; border-radius: 13px; background: rgba(97,231,245,.1); color: var(--cyan); font-size: 1.25rem; margin-bottom: 17px; }
+    .card h3 { margin-bottom: 7px; font-size: 1.12rem; }
+    .card p { color: var(--muted); font-size: .93rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .tag { color: #c8d4f1; border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; font-size: .75rem; }
+    .project-card { overflow: hidden; padding: 0; }
+    .project-art { height: 160px; display: grid; place-items: center; font-size: 2.6rem; background: radial-gradient(circle at 30% 20%, rgba(97,231,245,.25), transparent 45%), linear-gradient(130deg, #182445, #21183d); border-bottom: 1px solid var(--line); }
+    .project-body { padding: 21px; }
+    .project-body p { min-height: 72px; }
+    .project-links { display: flex; gap: 15px; margin-top: 17px; color: var(--cyan); font-size: .88rem; font-weight: 700; }
+    .project-links a:hover { text-decoration: underline; }
+    .timeline { border-left: 1px solid rgba(97,231,245,.35); margin-left: 8px; padding-left: 25px; display: grid; gap: 22px; }
+    .timeline-item { position: relative; }
+    .timeline-item:before { content: ""; position: absolute; width: 11px; height: 11px; border-radius: 50%; background: var(--cyan); left: -31px; top: 7px; box-shadow: 0 0 16px var(--cyan); }
+    .timeline-item p { color: var(--muted); font-size: .92rem; }
+    .contact { text-align: center; border: 1px solid var(--line); background: linear-gradient(130deg, rgba(97,231,245,.08), rgba(167,139,250,.1)); border-radius: 24px; padding: 48px 25px; }
+    .contact p { color: var(--muted); margin: 10px auto 22px; max-width: 560px; }
+    footer { padding: 28px 0 40px; text-align: center; color: #77839f; font-size: .83rem; }
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .glow-line { height: 1px; background: linear-gradient(90deg, transparent, rgba(97,231,245,.55), rgba(167,139,250,.5), transparent); }
+    @media (max-width: 800px) {
+      .hero { grid-template-columns: 1fr; padding-top: 70px; text-align: center; }
+      .hero p { margin-inline: auto; }
+      .actions { justify-content: center; }
+      .hero-visual { min-height: 330px; }
+      .grid { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { display: none; position: absolute; top: 74px; left: 0; right: 0; padding: 20px; background: #0c1221; flex-direction: column; border-bottom: 1px solid var(--line); }
+      .nav-links.open { display: flex; }
+      .menu-btn { display: block; }
+    }
+    @media (max-width: 560px) {
+      .grid { grid-template-columns: 1fr; }
+      .container { width: min(100% - 28px, 1120px); }
+      section { padding: 62px 0; }
+      .float-card.one { left: -4px; }
+      .float-card.two { right: -4px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="noise"></div>
+  <div class="nav-wrap">
+    <nav class="container">
+      <a class="logo" href="#home">DIVYA<span>.</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">Menu</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#learning">Learning</a><a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </div>
+
+  <main>
+    <header class="container hero" id="home">
+      <div>
+        <div class="eyebrow">Data • Code • Curiosity</div>
+        <h1>Turning data<br>into <span class="gradient-text">insights.</span></h1>
+        <p>Hi, I'm Divya — an aspiring data professional exploring Python, data science, analytics, machine learning, and business intelligence.</p>
+        <div class="typed-line"><span id="typed"></span><span class="cursor"></span></div>
+        <div class="actions">
+          <a class="btn btn-primary" href="#projects">Explore projects ↗</a>
+          <a class="btn" href="#contact">Let's connect</a>
+        </div>
+      </div>
+      <div class="hero-visual" aria-label="Abstract glowing animated orb">
+        <div class="orb"><span class="orbit-dot"></span></div>
+        <div class="float-card one">⌘ Python · SQL</div>
+        <div class="float-card two">✦ Data & AI</div>
+      </div>
+    </header>
+  </main>
+  <div class="glow-line"></div>
+
+  <section id="about" class="container reveal">
+    <div class="section-head"><div class="eyebrow">A little about me</div><h2>Curious mind. <span class="gradient-text">Analytical mindset.</span></h2><p>I'm building practical skills by learning, experimenting, and turning concepts into projects. This portfolio will grow as I do.</p></div>
+    <div class="grid">
+      <article class="card"><div class="card-icon">⌁</div><h3>Learn by building</h3><p>I enjoy converting lessons into hands-on exercises and real-world projects.</p></article>
+      <article class="card"><div class="card-icon">◈</div><h3>Explore patterns</h3><p>I use data analysis and visualization to discover trends and communicate findings.</p></article>
+      <article class="card"><div class="card-icon">✧</div><h3>Keep improving</h3><p>I value clean code, clear documentation, feedback, and continuous learning.</p></article>
+    </div>
+  </section>
+
+  <section id="skills" class="container reveal">
+    <div class="section-head"><div class="eyebrow">What I'm learning</div><h2>My <span class="gradient-text">toolkit.</span></h2><p>Update these skills as you complete topics and gain project experience.</p></div>
+    <div class="grid">
+      <article class="card"><div class="card-icon">🐍</div><h3>Python</h3><p>Programming fundamentals, functions, OOP, and scripting.</p><div class="tags"><span class="tag">Python</span><span class="tag">OOP</span><span class="tag">Jupyter</span></div></article>
+      <article class="card"><div class="card-icon">▦</div><h3>Data Analysis</h3><p>Cleaning, exploring, and communicating insights from datasets.</p><div class="tags"><span class="tag">Pandas</span><span class="tag">NumPy</span><span class="tag">Excel</span></div></article>
+      <article class="card"><div class="card-icon">◫</div><h3>Visualization & BI</h3><p>Building clear charts and interactive business dashboards.</p><div class="tags"><span class="tag">Power BI</span><span class="tag">Matplotlib</span><span class="tag">Seaborn</span></div></article>
+      <article class="card"><div class="card-icon">⌘</div><h3>SQL</h3><p>Querying, filtering, joining, and summarizing relational data.</p><div class="tags"><span class="tag">SQL</span><span class="tag">Joins</span><span class="tag">Aggregations</span></div></article>
+      <article class="card"><div class="card-icon">◉</div><h3>Machine Learning</h3><p>Learning model workflows, evaluation, and prediction.</p><div class="tags"><span class="tag">Scikit-learn</span><span class="tag">Modeling</span></div></article>
+      <article class="card"><div class="card-icon">✳</div><h3>Tools</h3><p>Working with development and version-control tools.</p><div class="tags"><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">VS Code</span></div></article>
+    </div>
+  </section>
+
+  <section id="projects" class="container reveal">
+    <div class="section-head"><div class="eyebrow">Selected work</div><h2>Projects that <span class="gradient-text">show the process.</span></h2><p>Replace the sample descriptions and links with your finished work. Be honest about what is complete and what is still in progress.</p></div>
+    <div class="grid">
+      <article class="card project-card"><div class="project-art">🎬</div><div class="project-body"><h3>Netflix Movie Recommendation</h3><p>A recommendation-system project exploring ratings, movie data, model evaluation, and personalized top-10 suggestions.</p><div class="tags"><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">Machine Learning</span></div><div class="project-links"><a href="https://github.com/YOUR-USERNAME/YOUR-REPO" target="_blank" rel="noreferrer">GitHub ↗</a><a href="#contact">Details ↗</a></div></div></article>
+      <article class="card project-card"><div class="project-art">📊</div><div class="project-body"><h3>Sales Analytics Dashboard</h3><p>An interactive dashboard concept for tracking sales, revenue, profit, trends, and regional performance.</p><div class="tags"><span class="tag">Power BI</span><span class="tag">DAX</span><span class="tag">Data Modeling</span></div><div class="project-links"><a href="https://github.com/YOUR-USERNAME/YOUR-REPO" target="_blank" rel="noreferrer">GitHub ↗</a><a href="#contact">Details ↗</a></div></div></article>
+      <article class="card project-card"><div class="project-art">📈</div><div class="project-body"><h3>Exploratory Data Analysis</h3><p>Add a dataset exploration project here, including the questions, cleaning steps, visualizations, and findings.</p><div class="tags"><span class="tag">Python</span><span class="tag">EDA</span><span class="tag">Visualization</span></div><div class="project-links"><a href="https://github.com/YOUR-USERNAME/YOUR-REPO" target="_blank" rel="noreferrer">GitHub ↗</a><a href="#contact">Details ↗</a></div></div></article>
+    </div>
+  </section>
+
+  <section id="learning" class="container reveal">
+    <div class="section-head"><div class="eyebrow">Currently growing</div><h2>Learning <span class="gradient-text">journey.</span></h2><p>A simple timeline you can update as you progress through your courses.</p></div>
+    <div class="timeline">
+      <div class="timeline-item"><h3>Python & programming</h3><p>Building foundations through practice problems and small applications.</p></div>
+      <div class="timeline-item"><h3>Data science & analytics</h3><p>Learning data handling, visualization, statistics, and analytical workflows.</p></div>
+      <div class="timeline-item"><h3>Machine learning</h3><p>Exploring preprocessing, model training, evaluation, and project development.</p></div>
+    </div>
+  </section>
+
+  <section id="contact" class="container reveal">
+    <div class="contact">
+      <div class="eyebrow">Have a project or opportunity?</div>
+      <h2>Let's make something <span class="gradient-text">meaningful.</span></h2>
+      <p>I'm always open to learning, collaborating, and connecting with people working in data and technology.</p>
+      <div class="actions" style="justify-content:center">
+       <a class="btn btn-primary" href="mailto:jangiddivya2093@gmail.com">Email Me</a>
+        <a class="btn" href="https://www.linkedin.com/in/divya-jangra-01a030428/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+        <a class="btn" href="https://github.com/jangiddivya2093-ops" target="_blank" rel="noreferrer">GitHub ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="container">© <span id="year"></span> Divya · Built with curiosity and code.</footer>
+
+  <script>
+    const phrases = ["Aspiring Data Scientist", "Python & Data Analytics Learner", "Exploring Machine Learning"];
+    const typed = document.getElementById("typed");
+    let phraseIndex = 0, charIndex = 0, deleting = false;
+    function typeLoop() {
+      const phrase = phrases[phraseIndex];
+      typed.textContent = phrase.slice(0, charIndex);
+      if (!deleting && charIndex < phrase.length) charIndex++;
+      else if (deleting && charIndex > 0) charIndex--;
+      else if (!deleting) { deleting = true; setTimeout(typeLoop, 1100); return; }
+      else { deleting = false; phraseIndex = (phraseIndex + 1) % phrases.length; }
+      setTimeout(typeLoop, deleting ? 38 : 75);
+    }
+    typeLoop();
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+    menuBtn.addEventListener("click", () => navLinks.classList.toggle("open"));
+    navLinks.querySelectorAll("a").forEach(link => link.addEventListener("click", () => navLinks.classList.remove("open")));
+  </script>
+</body>
+</html>
